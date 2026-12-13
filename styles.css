@@ -148,3 +148,6 @@ form .btn{margin:0;width:100%}
 .rvw summary::-webkit-details-marker{display:none}
 .rvw[open] summary{background:var(--mustard);border-color:var(--mustard);color:var(--navy)}
 .rvw form{margin-top:24px;max-width:none}
+
+.svc.wide{grid-column:1/-1}
+.svc.wide ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2px 28px;list-style-position:inside;padding-left:0}

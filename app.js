@@ -1,6 +1,7 @@
 (function(){
 var IG='https://www.instagram.com/spacedrift_ltd/';/* change this one line to your Instagram link */
 var ICON='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>';
+var WA='2347031226683',WAD='0703 122 6683';/* WhatsApp number with country code, digits only, e.g. 2348012345678. Leave empty to hide. */
 var FORM='https://formspree.io/f/xaeebjqe';/* paste your Formspree link here, for example https://formspree.io/f/abcdwxyz */
 var P=window.PROJECTS||[],$=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
 document.documentElement.classList.add('js');
@@ -10,8 +11,9 @@ var pages=[["Services","index.html#services"],["Approach","index.html#process"],
 var cur=location.pathname.split('/').pop()||'index.html';
 $('#nav').innerHTML='<div class="wrap bar"><a href="index.html"><img src="images/logo.png" alt="Spacedrift Design Studio"></a><button id="mb" aria-label="Menu" aria-expanded="false">Menu</button><ul id="mu">'+pages.map(function(p){return'<li><a href="'+p[1]+'"'+(p[1]===cur?' aria-current="page"':'')+'>'+p[0]+'</a></li>'}).join('')+'</ul></div>';
 $('#mb').onclick=function(){var o=$('#mu').classList.toggle('open');this.setAttribute('aria-expanded',o)};
-$('#foot').innerHTML='<div class="wrap"><span>© '+new Date().getFullYear()+' Spacedrift Design Studio</span><span>'+pages.map(function(p){return'<a href="'+p[1]+'">'+p[0]+'</a>'}).join(' ')+'<a href="review.html">Leave a review</a><a class="ig" href="'+IG+'" target="_blank" rel="noopener" aria-label="Spacedrift on Instagram">'+ICON+' Instagram</a></span></div>';
+$('#foot').innerHTML='<div class="wrap"><span>© '+new Date().getFullYear()+' Spacedrift Design Studio</span><span>'+pages.map(function(p){return'<a href="'+p[1]+'">'+p[0]+'</a>'}).join(' ')+'<a href="review.html">Leave a review</a><a href="portal.html">Project portal</a><a class="ig" href="'+IG+'" target="_blank" rel="noopener" aria-label="Spacedrift on Instagram">'+ICON+' Instagram</a></span></div>';
 $$('[data-ig]').forEach(function(l){l.href=IG});
+if(WA){$$('[data-wa]').forEach(function(li){li.hidden=false;var a=$('[data-wa-link]',li);a.href='https://wa.me/'+WA;a.textContent=WAD})}
 window.addEventListener('scroll',function(){$('#nav').classList.toggle('sc',window.scrollY>20)},{passive:true});
 /* scroll reveal */
 var io=('IntersectionObserver' in window&&!reduce)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var t=e.target;t.classList.add('in');io.unobserve(t);setTimeout(function(){t.style.transitionDelay=''},1200)}})},{threshold:.1}):null;
@@ -49,8 +51,8 @@ go(0);run()}}
 var d=$('#detail');
 if(d){var id=new URLSearchParams(location.search).get('id'),i0=P.map(function(x){return x.id}).indexOf(id),p=P[i0];
 if(!p){d.innerHTML='<h1>Project not found</h1><p><a href="projects.html">Back to all projects</a></p>'}
-else{document.title=p.title+' | Spacedrift Design Studio';var n=0,imgs=p.images,N=imgs.length,pv=P[(i0-1+P.length)%P.length],nx=P[(i0+1)%P.length];
-d.innerHTML='<p class="crumb"><a href="index.html">Home</a> › <a href="projects.html">Projects</a> › '+p.title+'</p><div class="gal"><div class="ph big" id="g"'+(N?' tabindex="0" role="button" aria-label="Open image full screen"':'')+'></div>'+(N>1?'<button id="pv" aria-label="Previous image">‹</button><button id="nx" aria-label="Next image">›</button><span id="ct"></span>':'')+'</div>'+(N>1?'<div class="thumbs" id="th">'+imgs.map(function(u,i){return'<button aria-label="Show image '+(i+1)+'"><img src="images/'+u+'" alt=""></button>'}).join('')+'</div>':'')+'<h1>'+p.title+'</h1><dl class="meta"><div><dt>Category</dt><dd>'+p.category+'</dd></div><div><dt>Stage</dt><dd>'+p.type+'</dd></div><div><dt>Location</dt><dd>'+p.location+'</dd></div><div><dt>Year</dt><dd>'+p.year+'</dd></div></dl><p class="desc">'+p.desc+'</p><a class="btn fill" href="index.html#contact">Ask about a similar project</a>'+(P.length>1?'<nav class="pn" aria-label="Other projects"><a href="project.html?id='+pv.id+'">← '+pv.title+'</a><a href="project.html?id='+nx.id+'">'+nx.title+' →</a></nav>':'');
+else{document.title=p.title+' | Spacedrift Design Studio';var md=$('meta[name=description]');if(md)md.content=p.desc.slice(0,155);var n=0,imgs=p.images,N=imgs.length,pv=P[(i0-1+P.length)%P.length],nx=P[(i0+1)%P.length];
+d.innerHTML='<p class="crumb"><a href="index.html">Home</a> › <a href="projects.html">Projects</a> › '+p.title+'</p><div class="gal"><div class="ph big" id="g"'+(N?' tabindex="0" role="button" aria-label="Open image full screen"':'')+'></div>'+(N>1?'<button id="pv" aria-label="Previous image">‹</button><button id="nx" aria-label="Next image">›</button><span id="ct"></span>':'')+'</div>'+(N>1?'<div class="thumbs" id="th">'+imgs.map(function(u,i){return'<button aria-label="Show image '+(i+1)+'"><img src="images/'+u+'" alt=""></button>'}).join('')+'</div>':'')+'<h1>'+p.title+'</h1><dl class="meta"><div><dt>Category</dt><dd>'+p.category+'</dd></div><div><dt>Stage</dt><dd>'+p.type+'</dd></div>'+(p.location?'<div><dt>Location</dt><dd>'+p.location+'</dd></div>':'')+'<div><dt>Year</dt><dd>'+p.year+'</dd></div></dl><p class="desc">'+p.desc+'</p><a class="btn fill" href="index.html#contact">Ask about a similar project</a>'+(P.length>1?'<nav class="pn" aria-label="Other projects"><a href="project.html?id='+pv.id+'">← '+pv.title+'</a><a href="project.html?id='+nx.id+'">'+nx.title+' →</a></nav>':'');
 var g=$('#g'),ct=$('#ct'),th=$('#th');
 var set=function(i){n=(i+N)%Math.max(N,1);g.innerHTML=N?'<img src="images/'+imgs[n]+'" alt="'+p.title+' image '+(n+1)+'">':'';if(ct)ct.textContent=(n+1)+' / '+N;if(th)$$('button',th).forEach(function(b,k){b.setAttribute('aria-current',k===n)})};set(0);
 var lb,li,lc,lx=0;
@@ -94,7 +96,7 @@ if(!reduce)$$('section h2').forEach(function(h){var ws=h.textContent.trim().spli
 if(!reduce)$$('.hero h1').forEach(function(h){h.innerHTML=h.textContent.trim().split(/\s+/).map(function(w,i){return'<span class="w" style="animation-delay:'+(i*90)+'ms">'+w+'</span>'}).join(' ')});
 /* typed services line (home hero) */
 var rt=$('#rot');
-if(rt&&!reduce){var W=['Interior design','Colour consultation','Bespoke design','Craftsmanship','Architectural design','Site supervision'],wi=0,ci=0,del=false,rounds=0;rt.classList.add('typing');
+if(rt&&!reduce){var W=['Interior design','Colour consultation','Bespoke design','Craftsmanship','Architectural design','Site supervision','Green building advice'],wi=0,ci=0,del=false,rounds=0;rt.classList.add('typing');
 var tick=function(){var w=W[wi];
 if(!del){ci++;rt.textContent=w.slice(0,ci);if(ci===w.length){del=true;return setTimeout(tick,1500)}return setTimeout(tick,55)}
 ci--;rt.textContent=w.slice(0,ci);

@@ -1,2 +1,5 @@
 User-agent: *
 Disallow: /toolkit/
+Disallow: /portal.html
+
+Sitemap: https://www.spacedriftdesign.com/sitemap.xml
