@@ -55,7 +55,6 @@ if(r.error)return v.innerHTML=err();
 var cn={},sm={};if(role==='admin'){var cp=await sb.from('profiles').select('id,full_name'),ps=await sb.from('project_staff').select('project_id,staff_id');(cp.data||[]).forEach(function(x){cn[x.id]=x.full_name});(ps.data||[]).forEach(function(x){(sm[x.project_id]=sm[x.project_id]||[]).push(cn[x.staff_id]||'Unknown')})}
 var go1=first&&role!=='admin'&&(r.data||[]).length===1;first=false;if(go1)return show(r.data[0].id);
 v.innerHTML=(role==='admin'?'<button class="btn fill" id="np">New project</button>':'')+(r.data.length?'<div class="grid">'+r.data.map(function(p){return'<a class="card pj" href="#" data-id="'+esc(p.id)+'"><small>'+esc(p.ref)+' · '+nice(p.status)+'</small><b>'+esc(p.name)+'</b><small>'+esc(p.location)+'</small>'+(role==='admin'?'<small>Client: '+(cn[p.client_id]?esc(cn[p.client_id]):'not linked yet')+'</small><small>Staff: '+(sm[p.id]?esc(sm[p.id].join(', ')):'none assigned')+'</small>':'')+bar(p)+'</a>'}).join('')+'</div>':'<p class="empty">No projects are linked to your account yet.</p>');
-if(role!=='admin'){v.insertAdjacentHTML('beforeend',addBox());bindAdd()}
 v.onchange=null;v.onclick=function(e){var a=e.target.closest('.pj');if(a){e.preventDefault();show(a.dataset.id)}else if(e.target.id==='np')pform()}}
 /* ---------- add another project (clients) ---------- */
 function addBox(){return'<h3 style="margin-top:36px">Add another project</h3><form id="ac"><label>Access code from Spacedrift<input name="code" required autocomplete="off" autocapitalize="characters"></label><button class="btn fill">Add project</button><p id="am" role="status"></p></form>'}
@@ -110,7 +109,6 @@ v.innerHTML='<button class="link" id="bk">← All projects</button><h2 style="ma
 +'<h3>Progress log</h3>'+(ups.length?ups.map(function(u){return ucard(u,urls,apv&&u.status==='pending')}).join(''):'<p class="empty">No updates yet. Check back soon.</p>')
 +ch+dh+'<h3>Messages</h3><div>'+(mg.length?mg.map(function(m){return'<div class="mrow" style="display:block"><small>'+esc(m.author_name)+' · '+fd(m.created_at)+'</small>'+esc(m.body)+'</div>'}).join(''):'<p class="empty">No messages yet.</p>')+'</div><form id="cf" class="upd" style="max-width:none"><label>'+(w?'Reply or note':'Ask the project team a question')+'<textarea name="body" rows="3" required></textarea></label><button class="btn fill" style="width:auto">Send</button></form>';
 $('#bk').onclick=home;bindReview(v,function(){show(id)});
-if(role!=='admin'){v.insertAdjacentHTML('beforeend',addBox());bindAdd()}
 if(adm)$('#ed').onclick=function(){pform(p)};
 var sf=$('#sf');if(sf){sf.elements.progress.oninput=function(){$('output',sf).textContent=sf.elements.progress.value};
 sf.onsubmit=async function(e){e.preventDefault();var r=await sb.from('projects').update({stage:sf.elements.stage.value,progress:+sf.elements.progress.value}).eq('id',id);if(r.error)alert(r.error.message);else show(id)}}
