@@ -1,0 +1,83 @@
+/* Spacedrift modern layer. Loads after styles.css and builds on its colours,
+   its reveal animations (.rv) and its slideshow. Remove the link to undo. */
+
+::selection{background:var(--mustard);color:var(--navy)}
+
+/* ---------- Navigation: frosted glass, animated underline, scroll progress ---------- */
+#nav{background:rgba(27,58,92,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+#mu a{position:relative}
+#mu a:hover,#mu a[aria-current]{border-bottom:0}
+#mu a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--mustard);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+#mu a:hover::after,#mu a[aria-current]::after{transform:scaleX(1)}
+@supports (animation-timeline:scroll()){
+  #nav::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:3px;background:linear-gradient(90deg,var(--mustard),var(--mustard-l));transform:scaleX(0);transform-origin:0 50%;animation:mx-prog linear both;animation-timeline:scroll(root block)}
+  @keyframes mx-prog{to{transform:scaleX(1)}}
+}
+
+/* ---------- Hero: glow, slow image zoom ---------- */
+.slideshow::after{content:"";position:absolute;z-index:1;right:-12%;top:-30%;width:62vw;height:62vw;max-width:880px;max-height:880px;border-radius:50%;background:radial-gradient(circle,rgba(212,160,42,.26),rgba(212,160,42,0) 62%);pointer-events:none;animation:mx-float 16s ease-in-out infinite alternate}
+@keyframes mx-float{from{transform:translate(0,0) scale(1)}to{transform:translate(-6%,10%) scale(1.15)}}
+.slides img{transform:scale(1);transition:opacity 1s ease,transform 8s linear}
+.slides img.on{transform:scale(1.09)}
+.slides.still img.on{transform:none}
+
+/* ---------- Buttons and tabs: pill shape, lift on hover ---------- */
+.btn,.tab,.rvw summary{border-radius:999px}
+.btn{transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s ease,background-color .25s ease,color .25s ease,border-color .25s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(10,25,45,.25)}
+.btn:active{transform:translateY(0)}
+.tab{transition:background-color .2s ease,color .2s ease}
+
+/* ---------- Services marquee band ---------- */
+.mq{background:var(--linen);border-bottom:1px solid var(--stone);overflow:hidden;padding:18px 0}
+.mq-t{display:flex;width:max-content;animation:mx-mq 38s linear infinite}
+.mq:hover .mq-t{animation-play-state:paused}
+.mq-g{display:flex;flex:none}
+.mq-g span{position:relative;padding:0 30px;white-space:nowrap;font-size:14px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--navy)}
+.mq-g span::after{content:"";position:absolute;right:-4px;top:50%;width:8px;height:8px;background:var(--mustard);transform:translateY(-50%) rotate(45deg)}
+@keyframes mx-mq{to{transform:translateX(-50%)}}
+
+/* ---------- Service cards: numbered, rounded, lift on hover ---------- */
+.grid.g3{counter-reset:svc}
+.svc{counter-increment:svc;position:relative;border-radius:14px;box-shadow:0 1px 2px rgba(20,46,74,.05),0 12px 30px rgba(20,46,74,.07)}
+.svc::before{content:counter(svc,decimal-leading-zero);position:absolute;top:18px;right:24px;font-size:42px;font-weight:300;line-height:1;color:var(--stone);transition:color .35s ease}
+.svc.rv{transition:opacity .6s ease,transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease}
+.svc:hover{transform:translateY(-6px);box-shadow:0 24px 48px rgba(20,46,74,.16)}
+.svc:hover::before{color:var(--mustard)}
+.svc h3{padding-right:48px}
+.svc li{transition:transform .25s ease}
+.svc:hover li{transform:translateX(4px)}
+
+/* ---------- Process steps: separate rounded cards ---------- */
+.steps{border:0;gap:16px}
+.steps .step{background:var(--sand);border:1px solid var(--stone);border-radius:14px;transition:opacity .6s ease,transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease,border-color .25s ease}
+.step span{display:inline-block;background:var(--navy);color:#fff;padding:2px 12px;border-radius:999px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.steps .step:hover{transform:translateY(-5px);border-color:var(--mustard);box-shadow:0 18px 36px rgba(20,46,74,.12)}
+
+/* ---------- Project cards: rounded, image zoom ---------- */
+.proj{border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(20,46,74,.05),0 12px 30px rgba(20,46,74,.07)}
+.proj.rv{transition:opacity .6s ease,transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease,border-color .2s}
+.proj:hover{transform:translateY(-6px);box-shadow:0 24px 48px rgba(20,46,74,.16)}
+.proj .ph img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.proj:hover .ph img{transform:scale(1.07)}
+.proj .t b{transition:color .25s ease}
+.proj:hover .t b{color:var(--mustard-d)}
+
+/* ---------- Forms ---------- */
+input,select,textarea{border-radius:10px;transition:border-color .2s ease,box-shadow .2s ease}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rgba(212,160,42,.28)}
+.thanks{border-radius:14px}
+.cinfo{background:var(--sand);border-radius:14px;padding:28px}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  .slideshow::after,.mq-t,#nav::after{animation:none}
+  .mq-t{width:auto;flex-wrap:wrap;justify-content:center}
+  .mq-g+.mq-g{display:none}
+  .slides img{transition:none}
+  .svc,.step,.proj,.btn,.proj .ph img{transition:none}
+}
+@media (max-width:700px){
+  .svc::before{font-size:34px}
+  .mq{padding:14px 0}
+}

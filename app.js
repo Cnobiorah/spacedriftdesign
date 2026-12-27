@@ -96,7 +96,7 @@ if(!reduce)$$('section h2').forEach(function(h){var ws=h.textContent.trim().spli
 if(!reduce)$$('.hero h1').forEach(function(h){h.innerHTML=h.textContent.trim().split(/\s+/).map(function(w,i){return'<span class="w" style="animation-delay:'+(i*90)+'ms">'+w+'</span>'}).join(' ')});
 /* typed services line (home hero) */
 var rt=$('#rot');
-if(rt&&!reduce){var W=['Interior design','Colour consultation','Bespoke design','Craftsmanship','Architectural design','Site supervision','Green building advice'],wi=0,ci=0,del=false,rounds=0;rt.classList.add('typing');
+if(rt&&!reduce){var W=['Interior design','Colour consultation','Bespoke design','Craftsmanship','Architectural design','Site supervision'],wi=0,ci=0,del=false,rounds=0;rt.classList.add('typing');
 var tick=function(){var w=W[wi];
 if(!del){ci++;rt.textContent=w.slice(0,ci);if(ci===w.length){del=true;return setTimeout(tick,1500)}return setTimeout(tick,55)}
 ci--;rt.textContent=w.slice(0,ci);
